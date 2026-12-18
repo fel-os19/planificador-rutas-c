@@ -1,80 +1,33 @@
-# Proyecto Semestral: Mapa Turístico y Rutas con Teoría de Grafos
+# Planificador de rutas turísticas en C
 
-**Universidad de Concepción**  
-**Carrera:** Ingeniería Civil Informática  
-**Asignatura:** Matemáticas Discretas  
-**Profesora:** Lilian Angélica Salinas Ayala  
+Proyecto grupal de Matemáticas Discretas — Ingeniería Civil Informática, Universidad de Concepción.
 
-## Descripción
+## Problema y solución
 
-Este programa en C modela el mapa turístico de una ciudad mediante grafos. A partir de un archivo de texto con calles representadas como segmentos de recta en un plano 2D y una lista de puntos turísticos, el programa construye un grafo ponderado y utiliza el algoritmo de Dijkstra para calcular rutas entre los puntos de interés.
+Modelar un mapa turístico como un grafo ponderado y generar instrucciones de desplazamiento entre puntos de interés. El programa de consola transforma segmentos geométricos en vértices y aristas, calcula caminos mínimos con Dijkstra y agrupa trayectos consecutivos por calle.
 
-La versión oficial corresponde al archivo `mapa.c`, ejecutado por consola. Además, se incluyen archivos de entrada de referencia y una versión gráfica experimental como complemento del proyecto.
+## Implementación
 
-## Integrantes
+1. Lee calles, extremos en el plano y puntos turísticos desde un archivo.
+2. Obtiene intersecciones entre segmentos y agrega extremos y puntos de interés.
+3. Ordena los puntos a lo largo de cada calle, elimina duplicados dentro de una tolerancia numérica y conecta nodos consecutivos.
+4. Usa listas de adyacencia y distancias euclidianas como pesos no negativos.
+5. Reconstruye cada camino mediante un arreglo de predecesores. Marca las atracciones intermedias que encuentra al recorrerlo.
 
-- Rodrigo Domínguez Larenas
-- Ariel Fernández Fuentealba
-- Felipe Grandón Contreras
+El siguiente destino es el primer punto aún no visitado, según el orden del archivo. Dijkstra minimiza cada tramo, **no** el recorrido turístico global. Con V vértices y E aristas, cada ejecución de Dijkstra cuesta O(V² + E), ya que selecciona el siguiente vértice mediante un recorrido lineal.
 
-## Requisitos de compilación
+## Ejecutar
 
-El programa está escrito en C y está diseñado para compilarse en entornos Linux utilizando `gcc`.
-
-Como utiliza funciones de la librería matemática estándar (`math.h`), se debe enlazar dicha librería con la bandera `-lm`.
-
-## Compilación
-
-Abrir una terminal en el directorio donde se encuentra el archivo `mapa.c` y ejecutar:
-
-```bash
-gcc mapa.c -o mapa -lm
-```
-
-También puede compilarse mostrando advertencias con:
+Requiere GCC y la biblioteca matemática de C.
 
 ```bash
 gcc -Wall -Wextra -std=c11 mapa.c -o mapa -lm
-```
-
-## Ejecución
-
-Luego de compilar, ejecutar:
-
-```bash
 ./mapa
 ```
 
-El programa solicitará el nombre del archivo de entrada. Se pueden usar los archivos de prueba incluidos:
+En Windows con MinGW, puede compilarse con salida `mapa.exe` y ejecutarse con `.\mapa.exe`. Cuando se solicite el archivo, escribir `input.txt`, `input2.txt` o `input3.txt`. Para salir, responder `n`.
 
-```text
-input.txt
-input2.txt
-input3.txt
-```
-
-## Formato del archivo de entrada
-
-El archivo debe tener primero la cantidad de calles, luego los datos de cada calle, después la cantidad de puntos turísticos y finalmente los datos de cada punto.
-
-```text
-N
-Nombre_calle x1 y1 x2 y2 Eje
-...
-M
-Nombre_punto Nombre_calle posicion
-...
-```
-
-Donde:
-
-- `N` es la cantidad de calles.
-- `x1 y1 x2 y2` son las coordenadas iniciales y finales de cada calle.
-- `Eje` puede ser `X` o `Y`.
-- `M` es la cantidad de puntos turísticos.
-- `posicion` indica la ubicación del punto turístico sobre la calle correspondiente.
-
-## Ejemplo de entrada
+Formato de entrada:
 
 ```text
 4
@@ -87,28 +40,19 @@ Museo Los_Carrera 300
 Plaza Freire 900
 ```
 
-## Estructura del proyecto
+Los campos son nombre, extremos (x1, y1, x2, y2), eje de referencia X/Y; luego nombre del punto, calle y posición. Los nombres no deben contener espacios.
 
-```text
-.
-├── mapa.c
-├── input.txt
-├── input2.txt
-├── input3.txt
-├── InformeDiscreta.pdf
-├── README.md
-└── version_grafica/
-    ├── versiongrafica.c
-    ├── versiongrafica2.c
-    └── README.md
-```
+## Archivos y validación
 
-La carpeta `version_grafica/` contiene una versión experimental del programa. Sus instrucciones de compilación y ejecución se encuentran en el README incluido dentro de esa misma carpeta.
+- [mapa.c](mapa.c): implementación oficial por consola.
+- [Informe académico](InformeDiscreta.pdf): contexto y desarrollo.
+- [Versión gráfica experimental](Version%20gr%C3%A1fica/README2.md): alternativa Win32/GDI, no es el entregable principal.
+- `input.txt`, `input2.txt`, `input3.txt`: ejemplos incluidos.
 
-## Consideraciones
+La revisión del código publicado compiló `mapa.c` con GCC y ejecutó los tres ejemplos: los tres finalizaron informando todos los puntos visitados. No es una prueba exhaustiva de entradas inválidas ni de optimalidad global. El ejecutable incluido es histórico; se recomienda compilar desde el código.
 
-- Los nombres de calles y puntos turísticos no deben contener espacios.
-- Cada punto turístico debe estar asociado a una calle existente.
-- La versión oficial se ejecuta por consola.
-- La versión gráfica es complementaria y no corresponde al entregable principal.
-- El detalle del modelo, la implementación y las conclusiones se encuentra en el informe.
+## Equipo
+
+Rodrigo Domínguez Larenas, Ariel Fernández Fuentealba y Felipe Grandón Contreras. Docente: Lilian Angélica Salinas Ayala.
+
+[Portafolio de Felipe](https://fel-os19.github.io/routes.html)
